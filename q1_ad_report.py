@@ -1,6 +1,3 @@
-# q1_ad_report.py
-
-
 def ad_report(impressions, clicks, target=3.0):
     if impressions == 0:
         return (None, False)
@@ -10,10 +7,12 @@ def ad_report(impressions, clicks, target=3.0):
 
 
 def main():
-    student_id = "T0123456"
-    # 依學號末 4 碼設定 a, b, c, s（若學號含英文字母，可改用 digits = [int(ch) for ch in student_id if ch.isdigit()]）
-    digits = [int(ch) for ch in student_id if ch.isdigit()]
-    a, b, c, s = digits[-4], digits[-3], digits[-2], digits[-1]
+    student_id = input("D1430123：").strip().upper()
+    tail = student_id[-3:]
+    a = int(student_id[-3])
+    b = int(student_id[-2])
+    c = int(student_id[-1])
+    s = a + b + c
 
     ads = [
         ("搜尋廣告", 1000 + 100 * a, 30 + 5 * b),
@@ -34,12 +33,10 @@ def main():
         print(f"{name}：曝光={impressions}，點擊={clicks}，CTR={ctr_text}，達標={passed}")
 
     print(f"達標廣告數：{passed_count}")
-
-    default_res = ad_report(1000, 30)
-    zero_click_res = ad_report(1000, 0)
-    print(f"預設門檻測試：{default_res}")
-    print(f"零點擊測試：{zero_click_res}")
+    print(f"預設門檻測試：{ad_report(1000, 30)}")
+    print(f"零點擊測試：{ad_report(1000, 0)}")
 
 
 if __name__ == "__main__":
     main()
+
