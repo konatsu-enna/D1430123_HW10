@@ -1,40 +1,45 @@
-# 第 1 題：製作自己的廣告成效報表
-def build_ad_report(
-    campaign_name: str,
-    impressions: int,
-    clicks: int,
-    conversions: int,
-    spend: float,
-    order_value: float,
-) -> dict:
-    """計算廣告成效指標並回傳摘要字典。"""
-    ctr = (clicks / impressions * 100) if impressions > 0 else 0.0
-    cpc = (spend / clicks) if clicks > 0 else 0.0
-    cpa = (spend / conversions) if conversions > 0 else 0.0
-    roas = (order_value / spend) if spend > 0 else 0.0
-
-    return {
-        "campaign_name": campaign_name,
-        "impressions": impressions,
-        "clicks": clicks,
-        "conversions": conversions,
-        "spend": spend,
-        "order_value": order_value,
-        "ctr": ctr,
-        "cpc": cpc,
-        "cpa": cpa,
-        "roas": roas,
-    }
+# q1_ad_report.py
 
 
-def print_ad_report(report: dict) -> None:
-    """格式化輸出廣告成效報表。"""
-    print("=" * 42)
-    print(f"廣告活動名稱：{report['campaign_name']}")
-    print(f"曝光數：{report['impressions']:,} ｜ 點擊數：{report['clicks']:,} ｜ 轉換數：{report['conversions']:,}")
-    print(f"廣告花費：NT$ {report['spend']:,.2f} ｜ 轉換營收：NT$ {report['order_value']:,.2f}")
-    print("-" * 42)
-    print(f"CTR（點擊率）：{report['ctr']:.2f}%")
-    print(f"CPC（每次點擊成本）：NT$ {report['cpc']:.2f}")
-    print(f"CPA（每次轉換成本）：NT$ {report['cpa']:.2f}")
-    print(f"ROAS（廣告投資
+def ad_report(impressions, clicks, target=3.0):
+    if impressions == 0:
+        return (None, False)
+    ctr = clicks / impressions * 100
+    passed = ctr >= target
+    return (ctr, passed)
+
+
+def main():
+    student_id = "T0123456"
+    # 依學號末 4 碼設定 a, b, c, s（若學號含英文字母，可改用 digits = [int(ch) for ch in student_id if ch.isdigit()]）
+    digits = [int(ch) for ch in student_id if ch.isdigit()]
+    a, b, c, s = digits[-4], digits[-3], digits[-2], digits[-1]
+
+    ads = [
+        ("搜尋廣告", 1000 + 100 * a, 30 + 5 * b),
+        ("社群廣告", 1200 + 100 * b, 24 + 4 * c),
+        ("影音廣告", 0, 0),
+    ]
+    target = 2.5 + 0.1 * c
+
+    print(f"學號：{student_id}")
+    print(f"CTR門檻：{target:.2f}%")
+
+    passed_count = 0
+    for name, impressions, clicks in ads:
+        ctr, passed = ad_report(impressions, clicks, target=target)
+        if passed:
+            passed_count += 1
+        ctr_text = "無曝光資料" if ctr is None else f"{ctr:.2f}%"
+        print(f"{name}：曝光={impressions}，點擊={clicks}，CTR={ctr_text}，達標={passed}")
+
+    print(f"達標廣告數：{passed_count}")
+
+    default_res = ad_report(1000, 30)
+    zero_click_res = ad_report(1000, 0)
+    print(f"預設門檻測試：{default_res}")
+    print(f"零點擊測試：{zero_click_res}")
+
+
+if __name__ == "__main__":
+    main()
