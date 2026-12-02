@@ -1,50 +1,53 @@
-# 第 4 題：清理素材點擊資料並產生排名
-def rank_creative_clicks(raw_records: list[tuple[str, int | str]]) -> list[dict]:
-    """清理素材名稱與點擊數，彙總後依點擊數降冪排名。"""
-    aggregated: dict[str, int] = {}
-
-    for creative, clicks in raw_records:
-        clean_name = str(creative).strip().title()
-        if not clean_name:
-            continue
-        try:
-            clean_clicks = int(clicks)
-        except (ValueError, TypeError):
-            clean_clicks = 0
-        if clean_clicks < 0:
-            clean_clicks = 0
-
-        aggregated[clean_name] = aggregated.get(clean_name, 0) + clean_clicks
-
-    total_clicks = sum(aggregated.values())
-    sorted_items = sorted(aggregated.items(), key=lambda item: item[1], reverse=True)
-
-    ranking = []
-    for rank, (name, count) in enumerate(sorted_items, start=1):
-        share = (count / total_clicks * 100) if total_clicks > 0 else 0.0
-        ranking.append({
-            "rank": rank,
-            "creative": name,
-            "clicks": count,
-            "share_pct": share,
-        })
-    return ranking
-
-
-# 測試第 4 題
-raw_creatives = [
-    ("  banner_a ", 420),
-    ("Reel_B", "680"),
-    ("banner_a", 310),
-    ("Carousel_C", 540),
-    ("reel_b", 120),
-    ("  ", 999),
-]
-
-ranking_q4 = rank_creative_clicks(raw_creatives)
-print("素材點擊排行榜：")
-for item in ranking_q4:
-    print(
-        f"第 {item['rank']} 名：{item['creative']}｜"
-        f"點擊數：{item['clicks']:,}｜占比：{item['share_pct']:.2f}%"
+def select_clicks(raw_clicks, min_clicks=10):
+    numbers = list(
+        map(
+            int,
+            filter(None, map(lambda x: x.strip(), raw_clicks)),
+        )
     )
+    qualified = list(filter(lambda x: x >= min_clicks, numbers))
+    return (numbers, qualified)
+
+
+def main():
+    student_id = input("D1430123：").strip().upper()
+    tail = student_id[-3:]
+    a = int(student_id[-3])
+    b = int(student_id[-2])
+    c = int(student_id[-1])
+    s = a + b + c
+
+    raw_clicks = [
+        str(10 + a),
+        "0",
+        "",
+        " " + str(5 + b) + " ",
+        "   ",
+        str(15 + c),
+        str(5 + b),
+    ]
+    min_clicks = 5 + b
+
+    numbers, qualified = select_clicks(raw_clicks, min_clicks=min_clicks)
+
+    print(f"學號：{student_id}")
+    print(f"點擊門檻：{min_clicks}")
+    print(f"清理結果：{numbers}")
+    print(f"合格結果：{qualified}")
+    print(f"合格筆數：{len(qualified)}")
+    print(f"合格合計：{sum(qualified)}")
+
+    ranked = sorted(qualified, reverse=True)
+    for rank, clicks in enumerate(ranked, start=1):
+        print(f"第{rank}名：{clicks}次")
+
+    _, high_qualified = select_clicks(raw_clicks, min_clicks=100)
+    print(f"門檻100合格結果：{high_qualified}")
+    print(f"門檻100合格筆數：{len(high_qualified)}")
+    print(f"門檻100合格合計：{sum(high_qualified)}")
+    if not high_qualified:
+        print("無符合門檻的素材")
+
+
+if __name__ == "__main__":
+    main()
