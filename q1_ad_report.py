@@ -37,17 +37,4 @@ def print_ad_report(report: dict) -> None:
     print(f"CTR（點擊率）：{report['ctr']:.2f}%")
     print(f"CPC（每次點擊成本）：NT$ {report['cpc']:.2f}")
     print(f"CPA（每次轉換成本）：NT$ {report['cpa']:.2f}")
-    print(f"ROAS（廣告投資報酬率）：{report['roas']:.2f} 倍")
-    print("=" * 42)
-
-
-# 測試第 1 題
-report_q1 = build_ad_report(
-    campaign_name="冬季新品搜尋廣告",
-    impressions=25000,
-    clicks=1250,
-    conversions=85,
-    spend=15000.0,
-    order_value=63750.0,
-)
-print_ad_report(report_q1)
+    print(f"ROAS（廣告投資
